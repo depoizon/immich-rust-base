@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target/
+/.cargo/
+
+# Runtime database & user media (never commit personal data!)
+/data/
+/library/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+pg-export/
+
+# Local environment secrets
+.env
+.env.local
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
