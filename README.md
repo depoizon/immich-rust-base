@@ -18,15 +18,14 @@ Repositori ini adalah **base image bersih ("image nol")** — **tidak memuat fot
 
 | Aspek | Immich Standar (Docker Stack) | Immich Full-Rust (Edisi Ini) |
 | --- | --- | --- |
-| **Konsumsi RAM Idle** | **~3.5 GB – 6+ GB** | **~6 MB – 18 MB** (hemat >99%) |
+| **Penggunaan RAM dalam pemakaian** | **Sekitar 6–8 GB** (sebelum) | **Sekitar 600 MB–1 GB** (sesudah) |
 | **Arsitektur Proses** | 4+ container (Node.js/NestJS + PostgreSQL/pgvector + Redis/Valkey + Python ML) | **1 file binary statis tunggal** (`immich-server`, ~5.4 MB) |
 | **Database** | Server PostgreSQL terpisah | **SQLite Embedded (WAL mode)** dengan batas *page cache* ketat `6 MB` |
 | **Frontend Web** | Bundle SSR Node.js besar | **Rust -> WebAssembly (`immich_web_bg.wasm`)** statis tanpa runtime Node |
 | **Waktu Startup** | ~15 – 45 detik | **< 0.1 detik** (instan) |
 | **Beban CPU Idle** | Background worker & healthcheck kontinyu | **~0.0% CPU** saat tidak ada aktivitas unggah |
 
-**Pengaruh utama pada server/VPS/Proxmox:**
-- Bisa dijalankan dengan sangat lancar pada VPS kecil, Proxmox LXC/VM hemat RAM (misal alokasi RAM 256 MB – 512 MB), Raspberry Pi / mini-PC, tanpa mengorbankan kecepatan buka galeri maupun sinkronisasi aplikasi HP.
+Angka RAM di atas adalah perkiraan berdasarkan penggunaan pada lingkungan penulis. Penggunaan RAM dapat berbeda menurut konfigurasi server dan aktivitas pemrosesan media.
 
 ---
 
@@ -69,8 +68,8 @@ immich-rust-base/
 Tidak memerlukan Docker sama sekali. Cukup jalankan pada Ubuntu/Debian `x86_64`:
 
 ```bash
-git clone https://github.com/USERNAME_ANDA/NAMA_REPO_ANDA.git
-cd NAMA_REPO_ANDA
+git clone https://github.com/depoizon/immich-rust-base.git
+cd immich-rust-base
 sudo bash install.sh
 ```
 
